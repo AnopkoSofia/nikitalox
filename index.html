@@ -259,55 +259,57 @@ img.pimg {
       </div></div></div></div>
 
 <style>
-  .de{background:#17130f;color:#d9d3c7;padding:16px;font-family:Georgia,serif}
+  body:has(#surprise.show){background:#0f0c0a radial-gradient(ellipse at 50% 20%,#3a2a1f,#0f0c0a 70%) fixed;color:#d9d3c7}
+  body:has(#surprise.show) #bar{background:#0f0c0a;border-color:#4a433a}
+  body:has(#surprise.show) #bar a{color:#d9d3c7}
+  body:has(#surprise.show) #bar a.on,body:has(#surprise.show) #bar a:hover{background:#e8481f;color:#fff}
+  .de{max-width:640px;margin:0 auto;font:17px/1.5 Georgia,serif}
   .de p{margin:0 0 14px}
   .de .who{color:#c9a227;font-weight:700}
-  #skills{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
-  .sk{padding:0;background:#000;color:#d9d3c7;border:2px solid #4a433a;cursor:pointer;font:12px Georgia,serif;opacity:.55}
+  #skills{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}
+  .sk{padding:0;background:#000;color:#d9d3c7;border:2px solid #4a433a;cursor:pointer;font:12px Georgia,serif;opacity:.55;transition:.2s}
   .sk img{display:block;width:100%;aspect-ratio:5/7;object-fit:cover}
   .sk span{display:block;padding:4px 2px;overflow-wrap:anywhere}
   .sk:hover,.sk.on{opacity:1}
-  .sk.on{border-color:#e8481f;box-shadow:0 0 0 2px #e8481f}
-  .check{max-width:320px;margin:0 auto 14px;background:#231a17;border:6px solid #7d7a78;text-align:center;padding-bottom:10px}
-  .bar{padding:8px;color:#fff;font:20px sans-serif;text-transform:uppercase}
-  .lvl{color:#a9cf3a;font-size:34px;line-height:1.1;margin-top:8px}
-  .pct{color:#fff;font-size:52px;line-height:1.1}
+  .sk.on{border-color:#e8481f;transform:translateY(-4px)}
+  .check{max-width:300px;margin:0 auto 14px;background:#231a17;border:6px solid #7d7a78;text-align:center;padding-bottom:10px}
+  .bar{padding:8px;color:#fff;font:19px sans-serif;text-transform:uppercase}
+  .lvl{color:#a9cf3a;font-size:30px;line-height:1.1;margin-top:8px}
+  .pct{color:#fff;font-size:48px;line-height:1.1}
   .mods{font-size:14px;margin:8px 10px;padding-bottom:8px;border-bottom:1px solid #6b625a}
   .plus{color:#8fbf5f}.minus{color:#e8481f}
   .note{font-size:13px}
   .ends{display:flex;justify-content:space-around;margin-top:8px;font:11px sans-serif}
   .ends b{display:block;font-size:30px;font-weight:400;line-height:1}
   #dice{font-size:80px;text-align:center;line-height:1.2}
-  .go{display:block;width:100%;text-align:left;padding:12px;background:#e8481f;color:#fff;border:0;cursor:pointer;font:16px Georgia,serif}
-  .go:hover{background:#ff5a2e}
-  .go:disabled{opacity:.6}
+  .roll{display:block;width:100%;text-align:left;padding:12px;background:#e8481f;color:#fff;border:0;cursor:pointer;font:16px Georgia,serif}
+  .roll:hover{background:#ff5a2e}
+  .roll:disabled{opacity:.6}
   .res{margin-top:14px}
 </style>
 
-<div id="surprise" class="page"><div class="solo">
-  <div class="win"><div class="head"><i></i><b>Gift</b><i></i></div>
-    <div class="de">
-      <p><span class="who">ТЫ</span> – Просыпаешься. Голова гудит. Календарь говорит, что ты стал на год старше.</p>
-      <p>Выбери, кто в твоей голове будет с этим разбираться.</p>
-      <div id="skills"></div>
-      <div class="check">
-        <div class="bar" id="bar2"></div>
-        <div class="lvl" id="lvl"></div>
-        <div class="pct" id="pct"></div>
-        <div class="mods">
-          <span class="plus">+1</span> У тебя есть крутой кент.<br>
-          <span class="plus">+1</span> Ты дошел до этой страницы.<br>
-          <span class="minus">-1</span> Ты теперь пердун старый.
-        </div>
-        <div class="note">Это белая проверка.<br>Её можно повторить.</div>
-        <div class="ends"><div><b>⚀⚀</b>ВСЕГДА ПРОВАЛ</div><div><b>⚅⚅</b>ВСЕГДА УСПЕХ</div></div>
+<div id="surprise" class="page">
+  <div class="de">
+    <p><span class="who">ТЫ</span> – Просыпаешься. Голова гудит. Календарь говорит, что ты стал на год старше.</p>
+    <p>Выбери, кто в твоей голове будет с этим разбираться.</p>
+    <div id="skills"></div>
+    <div class="check">
+      <div class="bar" id="bar2"></div>
+      <div class="lvl" id="lvl"></div>
+      <div class="pct" id="pct"></div>
+      <div class="mods">
+        <span class="plus">+1</span> У тебя есть крутой кент.<br>
+        <span class="plus">+1</span> Ты дошел до этой страницы.<br>
+        <span class="minus">-1</span> Ты теперь пердун старый.
       </div>
-      <div id="dice">⚀ ⚀</div>
-      <button class="go" id="gift"></button>
-      <div class="res" id="secret"></div>
+      <div class="note">Это белая проверка.<br>Её можно повторить.</div>
+      <div class="ends"><div><b>⚀⚀</b>ВСЕГДА ПРОВАЛ</div><div><b>⚅⚅</b>ВСЕГДА УСПЕХ</div></div>
     </div>
+    <div id="dice">⚀ ⚀</div>
+    <button class="roll" id="gift"></button>
+    <div class="res" id="secret"></div>
   </div>
-</div></div>
+</div>
 </main>
 <footer>made with ♥ by лорд обесити</footer>
 <div id="pop" class="win" hidden title="нажми, чтобы закрыть"><div class="head"><i></i><b>бу стрішна</b><i></i></div><div class="body">
