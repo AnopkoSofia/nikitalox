@@ -241,10 +241,10 @@ img.pimg {
 })();
 </script>
   <div id="photos" class="page"><div class="solo">
-    <img class="stk s1" src="img/sticker5.png" alt="">
-    <img class="stk s2" src="img/sticker6.png" alt="">
-    <img class="stk s3" src="img/sticker7.png" alt="">
-    <img class="stk s4" src="img/sticker8.png" alt="">
+    <img class="stk s1" src="img/sticker5.png" alt="" onerror="this.remove()">
+    <img class="stk s2" src="img/sticker6.png" alt="" onerror="this.remove()">
+    <img class="stk s3" src="img/sticker7.png" alt="" onerror="this.remove()">
+    <img class="stk s4" src="img/sticker8.png" alt="" onerror="this.remove()">
     <div class="win"><div class="head"><i></i><b>Photos</b><i></i></div>
       <div class="body">
         <p>Мои любимые фотки тебя))))</p>
@@ -259,28 +259,49 @@ img.pimg {
       </div></div></div></div>
 
 <style>
-  .de{padding:14px 16px}
-  .de h3{text-align:center}
-  .sk{display:block;width:100%;text-align:left;margin:0 0 10px;padding:8px 12px;background:var(--paper);color:var(--fg);border:2px solid var(--fg);box-shadow:3px 3px 0 var(--fg);cursor:pointer;font:700 16px "Silkscreen",monospace}
-  .sk.on{background:var(--fg);color:var(--paper)}
-  .mods{font-size:13px;border:2px dashed var(--fg);padding:8px 12px;margin:16px 0}
-  #dice{font-size:90px;text-align:center;line-height:1.2}
-  .go{display:block;width:100%;padding:12px;background:var(--paper);color:var(--fg);border:2px solid var(--fg);box-shadow:3px 3px 0 var(--fg);cursor:pointer;font:700 17px "Silkscreen",monospace}
-  .go:hover{background:var(--fg);color:var(--paper)}
-  .go:active{box-shadow:none;transform:translate(3px,3px)}
-  .go:disabled{opacity:.5}
-  .res{margin-top:16px;white-space:pre-line}
-  .res:not(:empty){border:2px solid var(--fg);padding:12px}
-  .res b{display:inline-block;padding:2px 10px;margin-bottom:8px;background:#000!important;color:#fff!important;font-family:"Silkscreen",monospace}
+  .de{background:#17130f;color:#d9d3c7;padding:16px;font-family:Georgia,serif}
+  .de p{margin:0 0 14px}
+  .de .who{color:#c9a227;font-weight:700}
+  #skills{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+  .sk{padding:0;background:#000;color:#d9d3c7;border:2px solid #4a433a;cursor:pointer;font:12px Georgia,serif;opacity:.55}
+  .sk img{display:block;width:100%;aspect-ratio:5/7;object-fit:cover}
+  .sk span{display:block;padding:4px 2px;overflow-wrap:anywhere}
+  .sk:hover,.sk.on{opacity:1}
+  .sk.on{border-color:#e8481f;box-shadow:0 0 0 2px #e8481f}
+  .check{max-width:320px;margin:0 auto 14px;background:#231a17;border:6px solid #7d7a78;text-align:center;padding-bottom:10px}
+  .bar{padding:8px;color:#fff;font:20px sans-serif;text-transform:uppercase}
+  .lvl{color:#a9cf3a;font-size:34px;line-height:1.1;margin-top:8px}
+  .pct{color:#fff;font-size:52px;line-height:1.1}
+  .mods{font-size:14px;margin:8px 10px;padding-bottom:8px;border-bottom:1px solid #6b625a}
+  .plus{color:#8fbf5f}.minus{color:#e8481f}
+  .note{font-size:13px}
+  .ends{display:flex;justify-content:space-around;margin-top:8px;font:11px sans-serif}
+  .ends b{display:block;font-size:30px;font-weight:400;line-height:1}
+  #dice{font-size:80px;text-align:center;line-height:1.2}
+  .go{display:block;width:100%;text-align:left;padding:12px;background:#e8481f;color:#fff;border:0;cursor:pointer;font:16px Georgia,serif}
+  .go:hover{background:#ff5a2e}
+  .go:disabled{opacity:.6}
+  .res{margin-top:14px}
 </style>
 
 <div id="surprise" class="page"><div class="solo">
   <div class="win"><div class="head"><i></i><b>Gift</b><i></i></div>
     <div class="de">
-      <h3>ПРОВЕРКА: ПЕРЕЖИТЬ ДЕНЬ РОЖДЕНИЯ</h3>
-      <p>Ты просыпаешься. Голова гудит. Календарь говорит, что ты стал старше. Что будешь делать?</p>
+      <p><span class="who">ТЫ</span> – Просыпаешься. Голова гудит. Календарь говорит, что ты стал на год старше.</p>
+      <p>Выбери, кто в твоей голове будет с этим разбираться.</p>
       <div id="skills"></div>
-      <div class="mods">+1 у тебя есть крутой кент<br>+1 ты дошел до этой страницы<br>−1 ты теперь пердун старый</div>
+      <div class="check">
+        <div class="bar" id="bar2"></div>
+        <div class="lvl" id="lvl"></div>
+        <div class="pct" id="pct"></div>
+        <div class="mods">
+          <span class="plus">+1</span> У тебя есть крутой кент.<br>
+          <span class="plus">+1</span> Ты дошел до этой страницы.<br>
+          <span class="minus">-1</span> Ты теперь пердун старый.
+        </div>
+        <div class="note">Это белая проверка.<br>Её можно повторить.</div>
+        <div class="ends"><div><b>⚀⚀</b>ВСЕГДА ПРОВАЛ</div><div><b>⚅⚅</b>ВСЕГДА УСПЕХ</div></div>
+      </div>
       <div id="dice">⚀ ⚀</div>
       <button class="go" id="gift"></button>
       <div class="res" id="secret"></div>
@@ -325,40 +346,43 @@ $('#cf').onclick=()=>{confetti();pop.hidden=false;pop.classList.remove('go');voi
 pop.onclick=()=>pop.hidden=true;
 addEventListener('hashchange',()=>pop.hidden=true);
 const SK=[
- {n:'ЭНЦИКЛОПЕДИЯ',v:3,
+ {n:'Энциклопедия',v:3,c:'#3f9fb5',
   w:'Факт: дни рождения придуманы, чтобы получать внимание. Ты справляешься блестяще. С днём рождения.',
   l:'Ты вспоминаешь всё о видах тюленей, но забываешь, сколько тебе лет.'},
- {n:'ЭМПАТИЯ',v:4,
+ {n:'Эмпатия',v:4,c:'#6f5a9e',
   w:'Она делала этот сайт долго. Ей правда важно, чтобы у тебя всё было хорошо.',
   l:'Ты думаешь, это просто сайт. Присмотрись получше, бро.'},
- {n:'СИЛА ВОЛИ',v:2,
+ {n:'Сила воли',v:2,c:'#4d3f8f',
   w:'Ты встаёшь. Депрешн дива сегодня выходная. Впереди хороший год.',
   l:'Ты ложишься обратно. Это тоже можно. Но потом всё-таки встань и съешь торт.'},
- {n:'ЭЛЕКТРОХИМИЯ',v:5,
+ {n:'Электрохимия',v:5,c:'#a8324a',
   w:'ДА! Праздник! Торт, музыка, банка чего-нибудь холодного! Ты заслужил!',
   l:'Ты хочешь всего и сразу. Желудок подаёт официальную жалобу.'}
 ];
 const FACE=['⚀','⚁','⚂','⚃','⚄','⚅'],NEED=12,MOD=1;
-let cur=SK[0];
+let cur=SK[0],rolling=false;
 function chance(){let w=0;for(let a=1;a<7;a++)for(let b=1;b<7;b++){
   const s=a+b;if(s===12||(s>2&&s+cur.v+MOD>=NEED))w++}
   return Math.round(w/36*100)}
 function draw(){
-  $('#skills').innerHTML=SK.map((s,i)=>`<button class="sk${s===cur?' on':''}" data-i="${i}">${s.n} [${s.v}]</button>`).join('');
-  $('#gift').textContent='БРОСИТЬ КУБИКИ · шанс '+chance()+'%';
-  document.querySelectorAll('.sk').forEach(b=>b.onclick=()=>{if($('#gift').disabled)return;cur=SK[b.dataset.i];$('#secret').innerHTML='';draw()});
+  const p=chance();
+  $('#skills').innerHTML=SK.map((s,i)=>`<button class="sk${s===cur?' on':''}" data-i="${i}"><img src="img/skill${i+1}.png" alt=""><span>${s.n}</span></button>`).join('');
+  $('#bar2').textContent=cur.n+': '+cur.v;$('#bar2').style.background=cur.c;
+  $('#lvl').textContent=p<25?'ОЧЕНЬ НИЗКИЙ':p<45?'НИЗКИЙ':p<65?'СРЕДНИЙ':p<85?'ВЫСОКИЙ':'ОЧЕНЬ ВЫСОКИЙ';
+  $('#pct').textContent=p+'%';
+  $('#gift').textContent='1. – ['+cur.n+' – Средняя '+NEED+'] Пережить день рождения.';
+  document.querySelectorAll('.sk').forEach(b=>b.onclick=()=>{if(rolling)return;cur=SK[b.dataset.i];$('#secret').innerHTML='';draw()});
 }
 $('#gift').onclick=()=>{
-  const btn=$('#gift');btn.disabled=true;$('#secret').innerHTML='';
+  const btn=$('#gift');btn.disabled=rolling=true;$('#secret').innerHTML='';
   let n=0;
   const t=setInterval(()=>{
     const a=Math.floor(Math.random()*6),b=Math.floor(Math.random()*6);
     $('#dice').textContent=FACE[a]+' '+FACE[b];
     if(++n<12)return;
-    clearInterval(t);btn.disabled=false;
-    const d=a+b+2,total=d+cur.v+MOD,ok=d===12||(d>2&&total>=NEED);
-    const head=(d===12||d===2?'КРИТИЧЕСКИЙ ':'')+(ok?'УСПЕХ':'ПРОВАЛ');
-    $('#secret').innerHTML=`<b style="background:${ok?'#2f7d4f':'#a32d24'}">${head}: ${total} из ${NEED}</b>\n<strong>${cur.n}</strong>: ${ok?cur.w:cur.l}`;
+    clearInterval(t);btn.disabled=rolling=false;
+    const d=a+b+2,ok=d===12||(d>2&&d+cur.v+MOD>=NEED);
+    $('#secret').innerHTML=`<span class="who">${cur.n.toUpperCase()}</span> [Средняя: <span class="${ok?'plus':'minus'}">${ok?'Успех':'Провал'}</span>] – ${ok?cur.w:cur.l}`;
     if(ok)confetti(200);
   },80);
 };
